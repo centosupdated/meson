@@ -7,7 +7,7 @@
 
 Name:           meson
 Version:        0.55.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        High productivity build system
 
 License:        ASL 2.0
@@ -20,6 +20,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 Requires:       python%{python3_version}dist(setuptools)
 Requires:       ninja-build
+Requires:       python3-devel
 
 %if %{with check}
 BuildRequires:  ninja-build
@@ -112,6 +113,10 @@ export MESON_PRINT_TEST_OUTPUT=1
 
 
 %changelog
+* Thu Oct 15 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 0.55.3-2
+- Add python3-devel dependency, as asked by the BZ..
+- Resolves: rhbz#1872692
+
 * Thu Oct 08 2020 Danilo de Paula <ddepaula@redhat.com> - 0.55.3-1
 - Update to 0.55.3, based on upstream Fedora
 - Resolves: rhbz#1872692
