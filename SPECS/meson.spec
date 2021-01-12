@@ -7,7 +7,7 @@
 
 Name:           meson
 Version:        0.55.3
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        High productivity build system
 
 License:        ASL 2.0
@@ -72,6 +72,8 @@ BuildRequires:  llvm-devel
 BuildRequires:  cups-devel
 %endif
 
+patch0001: 0001_use_PIE_objects_for_static_libraries.patch
+
 %description
 Meson is a build system designed to optimize programmer
 productivity. It aims to do this by providing simple, out-of-the-box
@@ -113,6 +115,11 @@ export MESON_PRINT_TEST_OUTPUT=1
 
 
 %changelog
+* Tue Dec 15 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 0.55.3-3
+- build: use PIE objects for static libraries
+  Resolves: rhbz#1899620
+  (meson builds QEMU with PIC objects instead of PIE)
+
 * Thu Oct 15 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 0.55.3-2
 - Add python3-devel dependency, as asked by the BZ..
 - Resolves: rhbz#1872692
