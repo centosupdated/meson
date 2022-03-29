@@ -6,8 +6,8 @@
 %bcond_with check
 
 Name:           meson
-Version:        0.55.3
-Release:        3%{?dist}
+Version:        0.58.2
+Release:        2%{?dist}
 Summary:        High productivity build system
 
 License:        ASL 2.0
@@ -72,8 +72,6 @@ BuildRequires:  llvm-devel
 BuildRequires:  cups-devel
 %endif
 
-patch0001: 0001_use_PIE_objects_for_static_libraries.patch
-
 %description
 Meson is a build system designed to optimize programmer
 productivity. It aims to do this by providing simple, out-of-the-box
@@ -115,6 +113,14 @@ export MESON_PRINT_TEST_OUTPUT=1
 
 
 %changelog
+* Tue Nov 16 2021 Tomas Pelka <tpelka@redhat.com> - 0.58.2-2
+- Bump release and rebuild in -candidate target to fix gating issues
+  Resolves: rhbz#2006519
+
+* Mon Oct 18 2021 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.58.2-1
+- Update meson to 0.58-2
+  Resolves: rhbz#2006519
+
 * Tue Dec 15 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 0.55.3-3
 - build: use PIE objects for static libraries
   Resolves: rhbz#1899620
