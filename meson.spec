@@ -14,6 +14,8 @@ License:        ASL 2.0
 URL:            https://mesonbuild.com/
 Source:         https://github.com/mesonbuild/meson/releases/download/%{version}/meson-%{version}.tar.gz
 
+Patch:          no-python-deprecation-notice.patch
+
 BuildArch:      noarch
 
 BuildRequires:  python3-devel
@@ -118,6 +120,7 @@ export MESON_PRINT_TEST_OUTPUT=1
 %changelog
 * Thu Sep 08 2022 Davide Cavalca <dcavalca@centosproject.org> - 0.61.3-1.1
 - Drop usage of version_no_tilde macro to fix the el8 build
+- Disable deprecation notice for Python 3.6
 
 * Tue Mar 15 2022 Marc-André Lureau <marcandre.lureau@redhat.com> - 0.61.3-1
 - Update to 0.61.3
