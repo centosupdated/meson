@@ -6,7 +6,7 @@
 %bcond_with check
 
 Name:           meson
-Version:        0.58.2
+Version:        0.63.3
 Release:        1%{?dist}
 Summary:        High productivity build system
 
@@ -72,6 +72,58 @@ BuildRequires:  llvm-devel
 BuildRequires:  cups-devel
 %endif
 
+#########################################
+# Revert backwards incompatible changes #
+#########################################
+
+# The upstreaming plan is to turn these into non-fatal warning if
+# VER is old enough in project(..., version: 'VER').  These occur
+# dozens of times on a RHEL rebuild.
+
+# python_installation.dependency stopped taking positional arguments in 0.60.
+Patch0001: 0001-accept-positional-arguments-for-python.dependency.patch
+
+# Unknown keyword arguments started being rejected in 0.60.
+Patch0002: 0002-Revert-decorators-Make-unknown-kwarg-fatal.patch
+
+# Unknown options are being rejected by get_option() in 0.60.
+Patch0003: 0003-Revert-coredata-throw-a-MesonException-on-unknown-op.patch
+
+# Trying to compare values of different types is an error in 0.60
+# (found with gnome-settings-daemon)
+Patch0004: 0004-warn-on-equality-inequality-with-different-types.patch
+
+# i18n.merge_file stopped taking positional arguments in 0.60.
+Patch0005: 0005-accept-positional-arguments-for-i18n.merge_file.patch
+
+############################
+# Already upstream in 0.64 #
+############################
+
+# fix for fprintd, https://github.com/mesonbuild/meson/pull/10895
+Patch0006: 0006-gnome-allow-custom-targets-as-gdbus-codegen-inputs.patch
+Patch0007: 0007-gnome-allow-generator-outputs-as-gdbus-codegen-input.patch
+
+##################################################
+# More reverts of backwards incompatible changes #
+##################################################
+
+# These are unlikely to be accepted upstream and they only affect two
+# packages, so we may consider fixing gtk-vnc and glade as well.
+
+# Fix for gtk-vnc sandbox violations; the fix requires 0.63 and 0.63
+# breaks old versions, so revert at least for now to avoid a lockstep
+# update.  The gtk-vnc fixes are
+#    https://gitlab.com/keycodemap/keycodemapdb/-/commit/e15649b83a78f89f57205927022115536d2c1698
+#    https://gitlab.gnome.org/GNOME/gtk-vnc/-/commit/8da5e173ebdccbca60387ef2347c629be3c78dff
+Patch0008: 0008-Revert-use-shared-implementation-to-convert-files-st.patch
+
+# Just a duplicated line in glade's help/LINGUAS file, but easy to
+# workaround in meson.  I will nevertheless try to upstream it.
+# The glade fix is
+#    https://gitlab.gnome.org/GNOME/glade/-/commit/efdd5338b034a11c5d617684d92d11edc600965e
+Patch0009: 0009-gnome-allow-duplicated-languages-for-gnome.yelp.patch
+
 %description
 Meson is a build system designed to optimize programmer
 productivity. It aims to do this by providing simple, out-of-the-box
@@ -112,6 +164,9 @@ export MESON_PRINT_TEST_OUTPUT=1
 %{_datadir}/polkit-1/actions/com.mesonbuild.install.policy
 
 %changelog
+* Wed Nov 2 2022 Paolo Bonzini <pbonzini@redhat.com> - 0.63.3-1
+- Update to 0.63.3
+
 * Fri Sep 24 2021 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.58.2-1
 - Update to 0.58.2
   Resolves: rhbz#1997067
